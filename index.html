@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adira Bansal — Art Portfolio</title>
+  <meta name="description" content="Art portfolio of Adira Bansal: watercolour, charcoal, etching, sculpture, textile, photography, illustration and design.">
+  <meta property="og:title" content="Adira Bansal — Art Portfolio">
+  <meta property="og:image" content="images/delirium-1-thumb.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --paper: #f7f3ec;
+      --ink: #1e1b18;
+      --muted: #6d665d;
+      --line: #e0d8ca;
+      --accent: #b0432c;        /* track-red */
+      --accent-soft: #f1ddd3;
+      --card: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --paper: #151413;
+        --ink: #f0ebe2;
+        --muted: #a69f94;
+        --line: #2e2b28;
+        --accent: #e58a6f;
+        --accent-soft: #2f211c;
+        --card: #1c1a19;
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--paper); color: var(--ink);
+      font-family: "DM Sans", system-ui, sans-serif; font-size: 17px; line-height: 1.6;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    button { font: inherit; color: inherit; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* ---------- Top bar ---------- */
+    header.top {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--paper) 88%, transparent);
+      backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+    }
+    header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+    .logo { font-family: "Instrument Serif", serif; font-size: 26px; text-decoration: none; white-space: nowrap; }
+    nav { display: flex; gap: 24px; }
+    nav a { text-decoration: none; font-size: 15px; color: var(--muted); }
+    nav a:hover { color: var(--ink); }
+
+    /* ---------- Welcome ---------- */
+    .hero { padding: 72px 0 80px; border-bottom: 1px solid var(--line); }
+    .hero .wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: 64px; align-items: center; }
+    .eyebrow { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+    .hero h1 {
+      font-family: "Instrument Serif", serif; font-weight: 400;
+      font-size: clamp(64px, 10vw, 150px); line-height: .9; margin: 18px 0 28px; letter-spacing: -.01em;
+    }
+    .hero h1 em { color: var(--accent); }
+    .hero p { max-width: 520px; font-size: 19px; color: var(--muted); }
+    .btn {
+      display: inline-block; margin-top: 32px; padding: 14px 26px; background: var(--ink); color: var(--paper);
+      text-decoration: none; border-radius: 999px; font-weight: 500; font-size: 15px; border: 0; cursor: pointer;
+    }
+    .btn:hover { background: var(--accent); }
+    .hero-art { cursor: zoom-in; }
+    .hero-art img { width: 100%; border-radius: 4px; box-shadow: 0 30px 60px -30px rgba(60,20,10,.35); }
+    .hero-art figcaption { font-size: 14px; color: var(--muted); margin-top: 12px; }
+    .hero-art figcaption b { color: var(--ink); font-weight: 500; }
+
+    /* ---------- Sections ---------- */
+    section { padding: 88px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 36px; flex-wrap: wrap; }
+    h2 { font-family: "Instrument Serif", serif; font-weight: 400; font-size: clamp(42px, 6vw, 64px); line-height: 1; }
+
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filters button {
+      background: transparent; border: 1px solid var(--line); border-radius: 999px;
+      padding: 8px 16px; font-size: 14px; cursor: pointer; color: var(--muted);
+    }
+    .filters button:hover { color: var(--ink); border-color: var(--muted); }
+    .filters button.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+    /* ---------- Gallery (masonry) ---------- */
+    .gallery { columns: 3 320px; column-gap: 28px; }
+    .art { break-inside: avoid; margin-bottom: 36px; cursor: zoom-in; }
+    .art .frame { background: var(--card); border-radius: 4px; overflow: hidden; }
+    .art img { width: 100%; height: auto; transition: transform .6s ease; }
+    .art:hover img { transform: scale(1.03); }
+    .art figcaption { padding-top: 12px; }
+    .art h3 { font-size: 17px; font-weight: 500; line-height: 1.35; }
+    .art p { font-size: 14px; color: var(--muted); }
+    .art .count { font-size: 12px; color: var(--accent); font-weight: 700; letter-spacing: .04em; }
+    .art.hide { display: none; }
+
+    /* ---------- About ---------- */
+    .about { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 64px; align-items: start; }
+    .about .lead { font-family: "Instrument Serif", serif; font-size: 32px; line-height: 1.22; margin-bottom: 26px; }
+    .about-text p { margin-bottom: 18px; }
+    .mediums { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+    .mediums li { background: var(--accent-soft); padding: 6px 14px; border-radius: 999px; font-size: 14px; }
+
+    footer { padding: 32px 0; font-size: 14px; color: var(--muted); }
+    footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+    /* ---------- Artwork detail pop-up ---------- */
+    .viewer {
+      position: fixed; inset: 0; z-index: 50; background: var(--paper);
+      display: none; overflow-y: auto;
+    }
+    .viewer.open { display: block; }
+    .viewer-bar {
+      position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 24px; background: var(--paper); border-bottom: 1px solid var(--line); z-index: 2; gap: 12px;
+    }
+    .viewer-bar button {
+      background: none; border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; cursor: pointer; font-size: 14px;
+    }
+    .viewer-bar button:hover { border-color: var(--ink); }
+    .viewer-bar .nav-btns { display: flex; gap: 8px; }
+    .viewer-body { display: grid; grid-template-columns: 1.6fr 1fr; gap: 48px; padding: 32px 24px 64px; max-width: 1400px; margin: 0 auto; }
+    .viewer-main { background: var(--card); border-radius: 4px; display: grid; place-items: center; min-height: 50vh; }
+    .viewer-main img { max-height: calc(100vh - 200px); width: auto; max-width: 100%; object-fit: contain; }
+    .thumbs { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+    .thumbs button { border: 2px solid transparent; padding: 0; border-radius: 4px; overflow: hidden; cursor: pointer; background: var(--card); }
+    .thumbs button.on { border-color: var(--accent); }
+    .thumbs img { height: 64px; width: auto; }
+    .viewer-text h2 { font-size: clamp(36px, 4vw, 52px); margin-bottom: 20px; }
+    .facts { list-style: none; border-top: 1px solid var(--line); margin-bottom: 24px; }
+    .facts li { display: grid; grid-template-columns: 80px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+    .facts span { color: var(--muted); }
+    .viewer-text p { font-size: 16px; line-height: 1.7; }
+
+    /* ---------- Phones ---------- */
+    @media (max-width: 860px) {
+      .wrap { padding: 0 16px; }
+      .hero .wrap { grid-template-columns: 1fr; gap: 40px; }
+      .hero { padding: 52px 0 60px; }
+      .hero-art { max-width: 420px; }
+      section { padding: 64px 0; }
+      .about-grid { grid-template-columns: 1fr; gap: 24px; }
+      .viewer-body { grid-template-columns: 1fr; gap: 28px; padding: 20px 16px 48px; }
+      .viewer-main { min-height: 0; }
+      .viewer-main img { max-height: 70vh; }
+      .viewer-bar { padding: 12px 16px; }
+    }
+    @media (max-width: 420px) { nav { gap: 14px; } nav a { font-size: 14px; } .logo { font-size: 22px; } }
+  </style>
+</head>
+<body>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="#">Adira Bansal</a>
+      <nav>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== WELCOME ===== -->
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Art &amp; Design Portfolio</div>
+        <h1>Adira<br><em>Bansal</em></h1>
+        <p>Watercolour, charcoal, etching, sculpture, weaving, photography and design — stories from the running track, the streets of Bombay, old myths and the deep ocean.</p>
+        <a class="btn" href="#work">See the work ↓</a>
+      </div>
+      <figure class="hero-art" data-open="delirium">
+        <img src="images/delirium-1-thumb.jpg" alt="Delirium's Oasis, a watercolour self-portrait of a runner collapsed on a red track">
+        <figcaption><b>Delirium’s Oasis</b> · Watercolour on paper · 2026</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- ===== WORK ===== -->
+  <section id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Selected work</h2>
+        <div class="filters" id="filters"></div>
+      </div>
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <!-- ✏️ CHANGE THIS: edit the words below to update the About section -->
+  <section id="about" class="about">
+    <div class="wrap about-grid">
+      <h2>About</h2>
+      <div class="about-text">
+        <p class="lead">Art that starts with everyday life — and then follows it somewhere unexpected.</p>
+        <p>Adira Bansal moves easily between mediums. A collapse at the end of a race becomes a hallucinatory watercolour swamp; a shopkeeper’s habit of giving toffees instead of change becomes an etched, stitched-together banknote; the summer arrival of mangoes becomes a festive crate printed with her own laser-cut stencils.</p>
+        <p>Her work draws on the textures of Bombay’s streets, Hindu mythology, childhood rituals and the undiscovered depths of the ocean. She is also the author and illustrator of <em>The Question Collector</em>, a picture book that invites young readers to explore everyday physics through curiosity.</p>
+        <ul class="mediums">
+          <li>Watercolour</li><li>Charcoal</li><li>Etching &amp; aquatint</li><li>Mixed-media sculpture</li>
+          <li>Weaving</li><li>Photography</li><li>Illustration</li><li>Packaging design</li><li>Procreate &amp; Photoshop</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="yr"></span> Adira Bansal. All artwork belongs to the artist.</span>
+      <a href="#">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Artwork detail pop-up -->
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Artwork details">
+    <div class="viewer-bar">
+      <button id="v-close">← All work</button>
+      <div class="nav-btns">
+        <button id="v-prev" aria-label="Previous artwork">‹ Prev</button>
+        <button id="v-next" aria-label="Next artwork">Next ›</button>
+      </div>
+    </div>
+    <div class="viewer-body">
+      <div>
+        <div class="viewer-main"><img id="v-img" alt=""></div>
+        <div class="thumbs" id="v-thumbs"></div>
+      </div>
+      <div class="viewer-text">
+        <h2 id="v-title"></h2>
+        <ul class="facts" id="v-facts"></ul>
+        <p id="v-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       ✏️ THE ARTWORK LIST
+       Each artwork is one { ... } block. To add a new one:
+         1. Put the photo in the images folder twice:
+              big version   -> images/new-piece-1.jpg
+              small version -> images/new-piece-1-thumb.jpg
+         2. Copy a whole { ... }, block, paste it, and change the words.
+       "type" must be one of: painting, design, sculpture, print
+       ========================================================= */
+    const WORKS = [
+      {
+        id: "delirium", type: "painting",
+        title: "Delirium’s Oasis",
+        medium: "Watercolour on paper", size: "17in × 12in", year: "2026",
+        images: ["delirium-1"],
+        text: `My knees buckle as I collapse onto the track post the final race, landing with a heavy thud. This self-portrait captures the feeling of the dry air draining what little moisture I have left, as I flicker between awake and unconscious, my heartbeat pulsating aggressively in my mouth. Damp clothes stick to my frame like a second skin, making me feel clammy and unclean, as if I’ve been wading through a swamp thick with things that slither and cling. With each gasping breath, beads of sweat trickle through the track’s cracks and crevices, turning the synthetic surface into a stagnant, murky marsh teeming with life. As the track recedes, the brick-red watercolour pales to translucency, capturing how reality fades into an ephemeral hallucinatory haze.`
+      },
+      {
+        id: "closed-figure", type: "sculpture",
+        title: "The Closed Figure",
+        medium: "Mixed-media sculpture: file card, sun board, straw, thermocol balls, thread, tape, spray paint and acrylic paint; birds added in Photoshop",
+        size: "18.8in × 18.9in × 17.8in", year: "2026",
+        images: ["closed-figure-1", "closed-figure-2", "closed-figure-3", "closed-figure-4"],
+        text: `The finish line in a race is an illusion; with the end merely feeding back into another beginning. The deceptive geometry of a Penrose triangle, an impossible shape that loops endlessly back on itself, aligns three distinct phases into a single visual plane. The start strikes like thunder, capturing the sudden, startled scattering of birds at the gunshot. The middle settles into the steady, cloudy rhythm of keeping pace along the track. The end surges like lightning, where exhausted bodies move with the electrifying force of the crowd, like birds struck by live wires. Through careful calculation and iteration using file card, this sculpture harnesses forced perspective to view the optical illusion.`
+      },
+      {
+        id: "mangoes", type: "design",
+        title: "Aam ka Jora (A Duo of Mangoes)",
+        medium: "Mixed media: physical packaging made with spray paint and cardboard; branding and editing in Procreate and Photoshop",
+        size: "9.8in × 14.6in × 6.7in", year: "2026",
+        images: ["mangoes-1", "mangoes-2"],
+        text: `The summer arrival of mangoes sparks a wave of cultural pride, bringing intrinsic joy as it signals the approaching monsoon. This festive mango crate holds six pairs (a dozen), honouring the folklore of gifting mangoes in twos. The ambi, a mango-shaped paisley motif from traditional textiles, repeats across it in pairs, and the logo joins a naturalistic mango with a stylized ambi. Using my own laser-cut stencils and spray paint, I achieved crisp imagery reminiscent of traditional block printing. Digitally, I integrated a custom Hindi rhyming tagline that translates to “The mangoes are so juicy that just one won’t do”, weaving the fluid typography along a ribbon-like banner that frames the edges of the box.`
+      },
+      {
+        id: "barter", type: "print",
+        title: "The Barter System",
+        medium: "Etching and aquatint", size: "8.46in × 9.65in", year: "2026",
+        images: ["barter-1", "barter-2"],
+        text: `In my locality, it is common for shopkeepers at convenience stores to give away candies instead of outstanding change. This piece explores how a simple daily transaction became a cherished ritual in my childhood days. This memory is showcased by the creation of a new 199 rupee note containing unique features of the Indian currency, including bleed lines to help visually impaired individuals identify the denomination by touch. Together, the Rs. 199 note and the Parle Kismi toffee (worth Rs. 1) show the total denomination of Rs. 200. Instead of a fresh crisp note, my change came as worn, faded bills, creased with folds and crevices, each one bearing the marks of the many hands that had passed it along before me. The stitching of a torn note becomes an act of mending that mirrors how we hold on to memories and small rituals, repairing what is worn rather than letting it be lost.`
+      },
+      {
+        id: "hopeful-future", type: "painting",
+        title: "Hopeful Future",
+        medium: "Acrylics, acrylic pens, ink, rope, recycled paper cut-outs", size: "28in × 28in", year: "2026",
+        images: ["hopeful-future-1", "hopeful-future-2", "hopeful-future-3"],
+        text: `The ocean remains one of the largest parts of the world least understood by us. The piece showcases contrast between past discoveries on land with hopeful future discoveries in the water, in the field of marine biology. Using paper made from leftover acrylic paint, I cut out coral-like structures based on recent discoveries. Forms of fish were added in the middle to help with the flow and continuity of the wave. Raised dimensional lines drawn with an acrylic applicator tip define the structured land patterns, contrasting with the dense physical layering of paper-cut coral structures.`
+      },
+      {
+        id: "stone-soot", type: "painting",
+        title: "Stone and Soot",
+        medium: "Charcoal on paper", size: "12in × 17in", year: "2026",
+        images: ["stone-soot-1", "stone-soot-2"],
+        text: `Visiting the Harry Potter studio in London felt like returning to the series that first made me love reading. Stripped of vibrant color, the minimalist, monotone model of Gringotts Bank caught my eye through its grainy texture and the quiet tension of its subtly tilted, three-tiered structure. I chose charcoal for its ability to capture the hard shadows created by the building’s dramatic lighting. In the first iteration of this piece, I was having trouble showcasing each tone, treating charcoal sticks like a drawing medium. In the revised work, I increased the scale of the subject and reduced the contrast in the background to emphasize its structure and tonal values.`
+      },
+      {
+        id: "garuda-1", type: "design",
+        title: "Roller Coaster Design: Garuda’s Vendetta, Part 1",
+        medium: "Digital illustration in Procreate", size: "", year: "2026",
+        images: ["garuda-1"],
+        text: `A classic mythological conflict rooted in the ancestral enmity between the serpent Kaliya Naag and the divine eagle-human Garuda. This roller coaster turns a Hindu myth into an experience riders can feel, placing them inside the story and sparking their curiosity about it. Each element of the design echoes the age-old rivalry as riders embark on a journey witnessing a battle between the two mythical creatures. After Kaliya devoured the snake eggs offered to Garuda, the enraged eagle overpowered the serpent and sent him fleeing. The ride’s opening loop simulates a near-miss escape from one serpent’s jaws, only to plunge directly into the mouth of another. Gentle slopes offer a moment of composure, setting up the sudden, thrilling final drop triggered by the first snake’s relentless return.`
+      },
+      {
+        id: "garuda-2", type: "design",
+        title: "Roller Coaster Design: Garuda’s Vendetta, Part 2",
+        medium: "Digital illustration in Procreate", size: "", year: "2026",
+        images: ["garuda-2"],
+        text: `These illustrations show three specific moments from the ride. The seats are snake eggs holding “captured” riders, a nod to the monthly offerings Kaliya was meant to give Garuda but tried to devour himself. The illustration on the left shows the moment riders enter the serpent, where the mood turns eerie. An unassuming tunnel serves as the entrance to Kaliya’s mouth, mirroring how he turned roadways into hunting grounds. Inside, dark chambers with neon, slime-like textures create a stark sensory shift, broken only when Garuda’s claw slashes through the beast. The claw is adorned with gold jewellery that signals his wealth and a lotus jewel that honours Lord Vishnu.`
+      },
+      {
+        id: "freefall", type: "sculpture",
+        title: "Freefall",
+        medium: "Mixed-media installation: wool and yarn woven on a wooden frame", size: "18in × 12in", year: "2026",
+        images: ["freefall-1"],
+        text: `As a companion to the ride, I created a tactile map of the emotions a rider experiences, from anticipation to relief. Through different colours, thicknesses, and weaving techniques, I have represented this ebb and flow of emotions during the rollercoaster. Sharp zigzag patterns echo a waterfall crashing against jagged rocks, capturing the ride’s sudden, erratic motions. Dark, tightly compressed threads and raw negative space capture moments of visual blackout and post-thrill memory gaps. Encasing the composition is a protective net-like weave, representing the strapped harness that lets riders experience absolute exhilaration from a place of complete security.`
+      },
+      {
+        id: "strokes", type: "design",
+        title: "Invisible, Everyday Strokes",
+        medium: "Watercolour and pen on paper", size: "17in × 12in; 9.5in × 10.8in; 7.5in × 6in; 5.9in × 8in; 4.5in × 5in", year: "2026",
+        images: ["strokes-1"],
+        text: `“The Question Collector” is a book I authored and illustrated to invite young minds to explore the simplicity of everyday physics through curiosity. This page presents a curated selection of illustrations from this book. Every corner of the protagonist Professor Jugaad’s messy workshop reflects his unfastidious nature: an absent-minded inventor entirely consumed by his craft. Drawing inspiration from the nostalgic art style of Malgudi Days, the illustrations aim to present clear yet vibrant visuals that bring physics principles, such as refraction and friction, to life. To capture his frugal nature, a working fan is assembled from pots and bicycle parts.`
+      },
+      {
+        id: "vernacular", type: "print",
+        title: "Vernacular Traces",
+        medium: "Photography series", size: "", year: "2026",
+        images: ["vernacular-1", "vernacular-2"],
+        text: `This photo series encapsulates the harmony of diverse textures observed on the streets of Bombay. The images show the interplay of corroded metal, flaking walls, peeling paint and dust-settled crevices — visible traces of time and the city’s growth. Though largely still, the images bring the city to life through scenes of everyday routine as seen through the laundry lines, food packets and other personal items. Together, they ultimately show evidence of the mingling of built structure and human dwelling.`
+      },
+      {
+        id: "folds", type: "painting",
+        title: "Comparative Folds: Satin, Canopy, and Crease",
+        medium: "Watercolour on paper", size: "12in × 17in", year: "2025",
+        images: ["folds-1"],
+        text: `This rendering is a first-hand study of objects to assess folds and creases across different materials. By observing where light falls and applying targeted shadows, I aimed to bring three-dimensional depth to each form. I enjoyed balancing the graphic pattern of the silk cloth with its physical folds, ensuring the pattern remained intact while highlighting the integrity of its dips and creases.`
+      },
+      {
+        id: "teacups", type: "painting",
+        title: "The White Teacups Set",
+        medium: "Watercolour on paper", size: "12in × 17in", year: "2025",
+        images: ["teacups-1"],
+        text: `This work includes a teacup set with cookies on a plate, observed from life. The layered set-up was created to ensure the teapot and the biscuits remain the central subject, framed by smaller cups. The teacups were a muted white colour palette, which was tricky to retain as they posed ahead of a white wall. Subtle shades of plain grey and purple were used to bring depth and roundness to the objects while maintaining their porcelain qualities.`
+      }
+    ];
+
+    const TYPES = { all: "All", painting: "Painting & drawing", design: "Design & illustration", sculpture: "Sculpture & textile", print: "Print & photography" };
+
+    /* ---------- you don't need to change anything below ---------- */
+    const gallery = document.getElementById('gallery');
+    const filters = document.getElementById('filters');
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    WORKS.forEach(function (w, i) {
+      const fig = document.createElement('figure');
+      fig.className = 'art'; fig.dataset.type = w.type; fig.tabIndex = 0;
+      fig.innerHTML =
+        '<div class="frame"><img loading="lazy" src="images/' + w.images[0] + '-thumb.jpg" alt=""></div>' +
+        '<figcaption>' + (w.images.length > 1 ? '<div class="count">' + w.images.length + ' IMAGES</div>' : '') +
+        '<h3></h3><p></p></figcaption>';
+      fig.querySelector('img').alt = w.title;
+      fig.querySelector('h3').textContent = w.title;
+      fig.querySelector('p').textContent = [w.medium.split(':')[0], w.year].join(' · ');
+      fig.addEventListener('click', function () { openWork(i); });
+      fig.addEventListener('keydown', function (e) { if (e.key === 'Enter') openWork(i); });
+      gallery.appendChild(fig);
+    });
+
+    Object.keys(TYPES).forEach(function (t) {
+      const b = document.createElement('button');
+      b.textContent = TYPES[t]; if (t === 'all') b.className = 'on';
+      b.addEventListener('click', function () {
+        filters.querySelectorAll('button').forEach(function (x) { x.classList.remove('on'); });
+        b.classList.add('on');
+        gallery.querySelectorAll('.art').forEach(function (a) { a.classList.toggle('hide', t !== 'all' && a.dataset.type !== t); });
+      });
+      filters.appendChild(b);
+    });
+
+    /* ---------- detail viewer ---------- */
+    const viewer = document.getElementById('viewer');
+    const vImg = document.getElementById('v-img');
+    let current = 0;
+
+    function showImage(w, n) {
+      vImg.src = 'images/' + w.images[n] + '.jpg';
+      vImg.alt = w.title + (w.images.length > 1 ? ' — image ' + (n + 1) : '');
+      document.querySelectorAll('#v-thumbs button').forEach(function (b, k) { b.classList.toggle('on', k === n); });
+    }
+
+    function openWork(i) {
+      current = (i + WORKS.length) % WORKS.length;
+      const w = WORKS[current];
+      document.getElementById('v-title').textContent = w.title;
+      document.getElementById('v-desc').textContent = w.text;
+      const facts = document.getElementById('v-facts'); facts.innerHTML = '';
+      [['Medium', w.medium], ['Size', w.size], ['Year', w.year]].forEach(function (f) {
+        if (!f[1]) return;
+        const li = document.createElement('li');
+        li.innerHTML = '<span></span><div></div>';
+        li.firstChild.textContent = f[0]; li.lastChild.textContent = f[1];
+        facts.appendChild(li);
+      });
+      const thumbs = document.getElementById('v-thumbs'); thumbs.innerHTML = '';
+      if (w.images.length > 1) {
+        w.images.forEach(function (im, n) {
+          const b = document.createElement('button');
+          b.setAttribute('aria-label', 'Show image ' + (n + 1));
+          b.innerHTML = '<img src="images/' + im + '-thumb.jpg" alt="">';
+          b.addEventListener('click', function () { showImage(w, n); });
+          thumbs.appendChild(b);
+        });
+      }
+      showImage(w, 0);
+      viewer.classList.add('open'); viewer.scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+      history.replaceState(null, '', '#' + w.id);
+    }
+
+    function closeViewer() {
+      viewer.classList.remove('open'); document.body.style.overflow = '';
+      history.replaceState(null, '', '#work');
+    }
+
+    document.getElementById('v-close').addEventListener('click', closeViewer);
+    document.getElementById('v-prev').addEventListener('click', function () { openWork(current - 1); });
+    document.getElementById('v-next').addEventListener('click', function () { openWork(current + 1); });
+    document.addEventListener('keydown', function (e) {
+      if (!viewer.classList.contains('open')) return;
+      if (e.key === 'Escape') closeViewer();
+      if (e.key === 'ArrowRight') openWork(current + 1);
+      if (e.key === 'ArrowLeft') openWork(current - 1);
+    });
+    document.querySelector('.hero-art').addEventListener('click', function () { openWork(0); });
+
+    /* open a piece directly if the link has its name, e.g. .../#mangoes */
+    const start = WORKS.findIndex(function (w) { return '#' + w.id === location.hash; });
+    if (start > -1) openWork(start);
+  </script>
+</body>
+</html>
