@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Adira Bansal — Art Portfolio</title>
-  <meta name="description" content="Art portfolio of Adira Bansal: watercolour, charcoal, etching, sculpture, textile, photography, illustration and design.">
+  <meta name="description" content="Art and design portfolio of Adira Bansal: watercolour, sculpture, packaging, illustration and design that starts with the people who use it.">
   <meta property="og:title" content="Adira Bansal — Art Portfolio">
-  <meta property="og:image" content="images/delirium-1-thumb.jpg">
+  <meta property="og:image" content="images/closed-figure-2.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,8 +58,14 @@
     nav a:hover { color: var(--ink); }
 
     /* ---------- Welcome ---------- */
-    .hero { padding: 72px 0 80px; border-bottom: 1px solid var(--line); }
-    .hero .wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: 64px; align-items: center; }
+    .hero { padding: 72px 0 80px; border-bottom: 1px solid var(--line); position: relative; overflow: hidden; }
+    /* soft watercolour washes behind the hero */
+    .hero::before, .hero::after {
+      content: ""; position: absolute; border-radius: 50%; filter: blur(60px); pointer-events: none; z-index: 0;
+    }
+    .hero::before { width: 520px; height: 420px; right: 4%; top: 8%; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 22%, transparent), transparent); }
+    .hero::after { width: 460px; height: 380px; left: -6%; bottom: -12%; background: radial-gradient(closest-side, rgba(70,140,150,.16), transparent); }
+    .hero .wrap { display: grid; grid-template-columns: 1fr 1.45fr; gap: 56px; align-items: center; position: relative; z-index: 1; }
     .eyebrow { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
     .hero h1 {
       font-family: "Instrument Serif", serif; font-weight: 400;
@@ -146,7 +152,7 @@
       .wrap { padding: 0 16px; }
       .hero .wrap { grid-template-columns: 1fr; gap: 40px; }
       .hero { padding: 52px 0 60px; }
-      .hero-art { max-width: 420px; }
+      .hero-art { max-width: 100%; }
       section { padding: 64px 0; }
       .about-grid { grid-template-columns: 1fr; gap: 24px; }
       .viewer-body { grid-template-columns: 1fr; gap: 28px; padding: 20px 16px 48px; }
@@ -175,12 +181,12 @@
       <div>
         <div class="eyebrow">Art &amp; Design Portfolio</div>
         <h1>Adira<br><em>Bansal</em></h1>
-        <p>Watercolour, charcoal, etching, sculpture, weaving, photography and design — stories from the running track, the streets of Bombay, old myths and the deep ocean.</p>
+        <p>I paint mostly in watercolour, build things out of card and string, and get a little obsessed with how stuff could work better for the people using it.</p>
         <a class="btn" href="#work">See the work ↓</a>
       </div>
-      <figure class="hero-art" data-open="delirium">
-        <img src="images/delirium-1-thumb.jpg" alt="Delirium's Oasis, a watercolour self-portrait of a runner collapsed on a red track">
-        <figcaption><b>Delirium’s Oasis</b> · Watercolour on paper · 2026</figcaption>
+      <figure class="hero-art" data-open="closed-figure">
+        <img src="images/closed-figure-2.jpg" alt="The Closed Figure: the Penrose-triangle sculpture from two angles, with seagulls scattering and a close-up of the electric poles">
+        <figcaption><b>The Closed Figure</b> · Mixed-media sculpture · 2026</figcaption>
       </figure>
     </div>
   </div>
@@ -202,12 +208,14 @@
     <div class="wrap about-grid">
       <h2>About</h2>
       <div class="about-text">
-        <p class="lead">Art that starts with everyday life — and then follows it somewhere unexpected.</p>
-        <p>Adira Bansal moves easily between mediums. A collapse at the end of a race becomes a hallucinatory watercolour swamp; a shopkeeper’s habit of giving toffees instead of change becomes an etched, stitched-together banknote; the summer arrival of mangoes becomes a festive crate printed with her own laser-cut stencils.</p>
-        <p>Her work draws on the textures of Bombay’s streets, Hindu mythology, childhood rituals and the undiscovered depths of the ocean. She is also the author and illustrator of <em>The Question Collector</em>, a picture book that invites young readers to explore everyday physics through curiosity.</p>
+        <p class="lead">I like to start with the people who’ll actually use something — and work backwards from there.</p>
+        <p>Hi, I’m Adira. Most of my work begins with watercolour. I love that it never does exactly what you tell it to: colours bleed into each other, edges go soft, and a painting ends up feeling a bit alive. Flowers, scooters, teacups, a runner collapsing on a track — watercolour makes all of them feel organic.</p>
+        <p>The other half of me loves figuring things out. I want to know who something is for and how it could work better for them. That’s how I ended up designing a mango crate that makes gifting feel special, a roller coaster that lets you ride <em>inside</em> a myth, a fire hydrant that turns into a water bottle, and <em>The Question Collector</em>, a picture book I wrote and illustrated so younger kids could see physics as play.</p>
+        <p>I’m heading to college soon, and I want to keep doing exactly this: noticing small, real things and turning them into ideas that make sense for real people.</p>
         <ul class="mediums">
-          <li>Watercolour</li><li>Charcoal</li><li>Etching &amp; aquatint</li><li>Mixed-media sculpture</li>
-          <li>Weaving</li><li>Photography</li><li>Illustration</li><li>Packaging design</li><li>Procreate &amp; Photoshop</li>
+          <li>Watercolour</li><li>Ink &amp; pen</li><li>Gouache</li><li>Charcoal</li><li>Acrylic &amp; palette knife</li>
+          <li>Etching &amp; aquatint</li><li>Mixed-media sculpture</li><li>Weaving</li><li>Photography</li>
+          <li>Packaging &amp; product design</li><li>Procreate &amp; Photoshop</li>
         </ul>
       </div>
     </div>
@@ -261,6 +269,13 @@
         text: `My knees buckle as I collapse onto the track post the final race, landing with a heavy thud. This self-portrait captures the feeling of the dry air draining what little moisture I have left, as I flicker between awake and unconscious, my heartbeat pulsating aggressively in my mouth. Damp clothes stick to my frame like a second skin, making me feel clammy and unclean, as if I’ve been wading through a swamp thick with things that slither and cling. With each gasping breath, beads of sweat trickle through the track’s cracks and crevices, turning the synthetic surface into a stagnant, murky marsh teeming with life. As the track recedes, the brick-red watercolour pales to translucency, capturing how reality fades into an ephemeral hallucinatory haze.`
       },
       {
+        id: "paradise", type: "painting",
+        title: "Paradise",
+        medium: "Watercolour on paper", size: "", year: "",
+        images: ["paradise-1"],
+        text: `Two bird of paradise flowers, painted wet-in-wet so the oranges, pinks and greens could bleed into each other the way they do on the real petals. I left the background completely bare so the shapes feel like they’re growing right off the page. It’s the kind of loose, organic painting I enjoy most.`
+      },
+      {
         id: "closed-figure", type: "sculpture",
         title: "The Closed Figure",
         medium: "Mixed-media sculpture: file card, sun board, straw, thermocol balls, thread, tape, spray paint and acrylic paint; birds added in Photoshop",
@@ -277,6 +292,13 @@
         text: `The summer arrival of mangoes sparks a wave of cultural pride, bringing intrinsic joy as it signals the approaching monsoon. This festive mango crate holds six pairs (a dozen), honouring the folklore of gifting mangoes in twos. The ambi, a mango-shaped paisley motif from traditional textiles, repeats across it in pairs, and the logo joins a naturalistic mango with a stylized ambi. Using my own laser-cut stencils and spray paint, I achieved crisp imagery reminiscent of traditional block printing. Digitally, I integrated a custom Hindi rhyming tagline that translates to “The mangoes are so juicy that just one won’t do”, weaving the fluid typography along a ribbon-like banner that frames the edges of the box.`
       },
       {
+        id: "vespa", type: "painting",
+        title: "Vespa Soul",
+        medium: "Watercolour and ink on paper", size: "", year: "",
+        images: ["vespa-1"],
+        text: `A classic scooter in soft mint-blue washes. I let the paint pool and bloom across the curved body panels, then used fine pen only where the details needed it: the mirror, the grille, the wheel hub. I wanted it to look like it could ride off the page.`
+      },
+      {
         id: "barter", type: "print",
         title: "The Barter System",
         medium: "Etching and aquatint", size: "8.46in × 9.65in", year: "2026",
@@ -289,6 +311,13 @@
         medium: "Acrylics, acrylic pens, ink, rope, recycled paper cut-outs", size: "28in × 28in", year: "2026",
         images: ["hopeful-future-1", "hopeful-future-2", "hopeful-future-3"],
         text: `The ocean remains one of the largest parts of the world least understood by us. The piece showcases contrast between past discoveries on land with hopeful future discoveries in the water, in the field of marine biology. Using paper made from leftover acrylic paint, I cut out coral-like structures based on recent discoveries. Forms of fish were added in the middle to help with the flow and continuity of the wave. Raised dimensional lines drawn with an acrylic applicator tip define the structured land patterns, contrasting with the dense physical layering of paper-cut coral structures.`
+      },
+      {
+        id: "firehose", type: ["painting", "design"],
+        title: "Firehose in 3 Worlds",
+        medium: "Watercolour and ink; palette-knife acrylic; mixed-media concept board", size: "", year: "",
+        images: ["firehose-1"],
+        text: `One fire hydrant, three ways of seeing it. First a careful watercolour-and-ink study, then a thick, messy palette-knife painting where the paint does the talking, and finally “Thirst Hydrant”, a playful product idea that turns the hydrant into a refillable water bottle. Same object, three completely different moods.`
       },
       {
         id: "stone-soot", type: "painting",
@@ -326,6 +355,20 @@
         text: `“The Question Collector” is a book I authored and illustrated to invite young minds to explore the simplicity of everyday physics through curiosity. This page presents a curated selection of illustrations from this book. Every corner of the protagonist Professor Jugaad’s messy workshop reflects his unfastidious nature: an absent-minded inventor entirely consumed by his craft. Drawing inspiration from the nostalgic art style of Malgudi Days, the illustrations aim to present clear yet vibrant visuals that bring physics principles, such as refraction and friction, to life. To capture his frugal nature, a working fan is assembled from pots and bicycle parts.`
       },
       {
+        id: "mandala", type: "painting",
+        title: "Mandala",
+        medium: "White gel pen on black paper; ink over watercolour", size: "", year: "",
+        images: ["mandala-1"],
+        text: `Three mandalas. Two are drawn in white gel pen on black paper, where every petal has to be planned because there’s no rubbing anything out. The third sits on a loose red-to-yellow watercolour splash: the most controlled lines I’ve drawn, on the least controlled background.`
+      },
+      {
+        id: "page-turner", type: "design",
+        title: "Page Turner",
+        medium: "Gouache and white pencil on paper", size: "", year: "",
+        images: ["page-turner-1"],
+        text: `A vintage-style motoring poster for MG. I painted a deep navy ground and drew everything over it in chalky white (the octagon logo, an old open-top roadster and hand-lettered type) so it feels like an advert you might find tucked inside an old book.`
+      },
+      {
         id: "vernacular", type: "print",
         title: "Vernacular Traces",
         medium: "Photography series", size: "", year: "2026",
@@ -348,7 +391,13 @@
       }
     ];
 
-    const TYPES = { all: "All", painting: "Painting & drawing", design: "Design & illustration", sculpture: "Sculpture & textile", print: "Print & photography" };
+    const TYPES = { all: "All", watercolour: "Watercolour", painting: "Painting & drawing", design: "Design & illustration", sculpture: "Sculpture & textile", print: "Print & photography" };
+    /* "Watercolour" is found automatically: any artwork whose medium mentions watercolour */
+    function tagsOf(w) {
+      const t = [].concat(w.type);
+      if (/watercolou?r/i.test(w.medium)) t.push('watercolour');
+      return t;
+    }
 
     /* ---------- you don't need to change anything below ---------- */
     const gallery = document.getElementById('gallery');
@@ -357,14 +406,16 @@
 
     WORKS.forEach(function (w, i) {
       const fig = document.createElement('figure');
-      fig.className = 'art'; fig.dataset.type = w.type; fig.tabIndex = 0;
+      fig.className = 'art'; fig.dataset.type = tagsOf(w).join(' '); fig.tabIndex = 0;
       fig.innerHTML =
-        '<div class="frame"><img loading="lazy" src="images/' + w.images[0] + '-thumb.jpg" alt=""></div>' +
+        '<div class="frame"><img src="images/' + w.images[0] + '-thumb.jpg" alt=""></div>' +
         '<figcaption>' + (w.images.length > 1 ? '<div class="count">' + w.images.length + ' IMAGES</div>' : '') +
         '<h3></h3><p></p></figcaption>';
       fig.querySelector('img').alt = w.title;
+      /* if a picture hasn't been uploaded yet, quietly hide that artwork */
+      fig.querySelector('img').addEventListener('error', function () { w.missing = true; fig.style.display = 'none'; });
       fig.querySelector('h3').textContent = w.title;
-      fig.querySelector('p').textContent = [w.medium.split(':')[0], w.year].join(' · ');
+      fig.querySelector('p').textContent = [w.medium.split(/[:;]/)[0], w.year].filter(Boolean).join(' · ');
       fig.addEventListener('click', function () { openWork(i); });
       fig.addEventListener('keydown', function (e) { if (e.key === 'Enter') openWork(i); });
       gallery.appendChild(fig);
@@ -376,7 +427,7 @@
       b.addEventListener('click', function () {
         filters.querySelectorAll('button').forEach(function (x) { x.classList.remove('on'); });
         b.classList.add('on');
-        gallery.querySelectorAll('.art').forEach(function (a) { a.classList.toggle('hide', t !== 'all' && a.dataset.type !== t); });
+        gallery.querySelectorAll('.art').forEach(function (a) { a.classList.toggle('hide', t !== 'all' && a.dataset.type.split(' ').indexOf(t) < 0); });
       });
       filters.appendChild(b);
     });
@@ -392,8 +443,11 @@
       document.querySelectorAll('#v-thumbs button').forEach(function (b, k) { b.classList.toggle('on', k === n); });
     }
 
-    function openWork(i) {
+    function openWork(i, dir) {
       current = (i + WORKS.length) % WORKS.length;
+      for (let n = 0; WORKS[current].missing && n < WORKS.length; n++) {
+        current = (current + (dir || 1) + WORKS.length) % WORKS.length;
+      }
       const w = WORKS[current];
       document.getElementById('v-title').textContent = w.title;
       document.getElementById('v-desc').textContent = w.text;
@@ -427,15 +481,17 @@
     }
 
     document.getElementById('v-close').addEventListener('click', closeViewer);
-    document.getElementById('v-prev').addEventListener('click', function () { openWork(current - 1); });
-    document.getElementById('v-next').addEventListener('click', function () { openWork(current + 1); });
+    document.getElementById('v-prev').addEventListener('click', function () { openWork(current - 1, -1); });
+    document.getElementById('v-next').addEventListener('click', function () { openWork(current + 1, 1); });
     document.addEventListener('keydown', function (e) {
       if (!viewer.classList.contains('open')) return;
       if (e.key === 'Escape') closeViewer();
-      if (e.key === 'ArrowRight') openWork(current + 1);
-      if (e.key === 'ArrowLeft') openWork(current - 1);
+      if (e.key === 'ArrowRight') openWork(current + 1, 1);
+      if (e.key === 'ArrowLeft') openWork(current - 1, -1);
     });
-    document.querySelector('.hero-art').addEventListener('click', function () { openWork(0); });
+    document.querySelector('.hero-art').addEventListener('click', function () {
+      openWork(WORKS.findIndex(function (w) { return w.id === document.querySelector('.hero-art').dataset.open; }));
+    });
 
     /* open a piece directly if the link has its name, e.g. .../#mangoes */
     const start = WORKS.findIndex(function (w) { return '#' + w.id === location.hash; });
