@@ -272,7 +272,7 @@
         id: "paradise", type: "painting",
         title: "Paradise",
         medium: "Watercolour on paper", size: "", year: "",
-        images: ["paradise-1"],
+        images: ["Paradise.jpg"],
         text: `Two bird of paradise flowers, painted wet-in-wet so the oranges, pinks and greens could bleed into each other the way they do on the real petals. I left the background completely bare so the shapes feel like they’re growing right off the page. It’s the kind of loose, organic painting I enjoy most.`
       },
       {
@@ -295,7 +295,7 @@
         id: "vespa", type: "painting",
         title: "Vespa Soul",
         medium: "Watercolour and ink on paper", size: "", year: "",
-        images: ["vespa-1"],
+        images: ["Vespa Soul.jpg"],
         text: `A classic scooter in soft mint-blue washes. I let the paint pool and bloom across the curved body panels, then used fine pen only where the details needed it: the mirror, the grille, the wheel hub. I wanted it to look like it could ride off the page.`
       },
       {
@@ -316,7 +316,7 @@
         id: "firehose", type: ["painting", "design"],
         title: "Firehose in 3 Worlds",
         medium: "Watercolour and ink; palette-knife acrylic; mixed-media concept board", size: "", year: "",
-        images: ["firehose-1"],
+        images: ["Firehose in 3 worlds.jpg"],
         text: `One fire hydrant, three ways of seeing it. First a careful watercolour-and-ink study, then a thick, messy palette-knife painting where the paint does the talking, and finally “Thirst Hydrant”, a playful product idea that turns the hydrant into a refillable water bottle. Same object, three completely different moods.`
       },
       {
@@ -358,14 +358,14 @@
         id: "mandala", type: "painting",
         title: "Mandala",
         medium: "White gel pen on black paper; ink over watercolour", size: "", year: "",
-        images: ["mandala-1"],
+        images: ["Mandala.jpg"],
         text: `Three mandalas. Two are drawn in white gel pen on black paper, where every petal has to be planned because there’s no rubbing anything out. The third sits on a loose red-to-yellow watercolour splash: the most controlled lines I’ve drawn, on the least controlled background.`
       },
       {
         id: "page-turner", type: "design",
         title: "Page Turner",
         medium: "Gouache and white pencil on paper", size: "", year: "",
-        images: ["page-turner-1"],
+        images: ["Page Turner.jpg"],
         text: `A vintage-style motoring poster for MG. I painted a deep navy ground and drew everything over it in chalky white (the octagon logo, an old open-top roadster and hand-lettered type) so it feels like an advert you might find tucked inside an old book.`
       },
       {
@@ -400,6 +400,10 @@
     }
 
     /* ---------- you don't need to change anything below ---------- */
+    /* a name like "art1" means images/art1.jpg (+ images/art1-thumb.jpg); a full file name like "Paradise.jpg" is used as-is */
+    function pic(name, thumb) {
+      return /\.(jpe?g|png|webp)$/i.test(name) ? encodeURI(name) : 'images/' + name + (thumb ? '-thumb' : '') + '.jpg';
+    }
     const gallery = document.getElementById('gallery');
     const filters = document.getElementById('filters');
     document.getElementById('yr').textContent = new Date().getFullYear();
@@ -408,7 +412,7 @@
       const fig = document.createElement('figure');
       fig.className = 'art'; fig.dataset.type = tagsOf(w).join(' '); fig.tabIndex = 0;
       fig.innerHTML =
-        '<div class="frame"><img src="images/' + w.images[0] + '-thumb.jpg" alt=""></div>' +
+        '<div class="frame"><img src="' + pic(w.images[0], true) + '" alt=""></div>' +
         '<figcaption>' + (w.images.length > 1 ? '<div class="count">' + w.images.length + ' IMAGES</div>' : '') +
         '<h3></h3><p></p></figcaption>';
       fig.querySelector('img').alt = w.title;
@@ -438,7 +442,7 @@
     let current = 0;
 
     function showImage(w, n) {
-      vImg.src = 'images/' + w.images[n] + '.jpg';
+      vImg.src = pic(w.images[n]);
       vImg.alt = w.title + (w.images.length > 1 ? ' — image ' + (n + 1) : '');
       document.querySelectorAll('#v-thumbs button').forEach(function (b, k) { b.classList.toggle('on', k === n); });
     }
@@ -464,7 +468,7 @@
         w.images.forEach(function (im, n) {
           const b = document.createElement('button');
           b.setAttribute('aria-label', 'Show image ' + (n + 1));
-          b.innerHTML = '<img src="images/' + im + '-thumb.jpg" alt="">';
+          b.innerHTML = '<img src="' + pic(im, true) + '" alt="">';
           b.addEventListener('click', function () { showImage(w, n); });
           thumbs.appendChild(b);
         });
