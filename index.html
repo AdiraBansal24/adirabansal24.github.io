@@ -96,11 +96,16 @@
     .filters button:hover { color: var(--ink); border-color: var(--muted); }
     .filters button.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 
-    /* ---------- Gallery (masonry) ---------- */
-    .gallery { columns: 3 320px; column-gap: 28px; }
-    .art { break-inside: avoid; margin-bottom: 36px; cursor: zoom-in; }
+    /* ---------- Gallery (columns that end on one flat line) ---------- */
+    .gallery { display: flex; gap: 28px; align-items: stretch; }
+    .gcol { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 36px; }
+    .art { cursor: zoom-in; display: flex; flex-direction: column; }
     .art .frame { background: var(--card); border-radius: 4px; overflow: hidden; }
     .art img { width: 100%; height: auto; transition: transform .6s ease; }
+    /* columns are balanced first; any small leftover gap is shared by the pieces in a column */
+    .gcol .art { flex: 1 1 auto; }
+    .gcol .art .frame { flex: 1 1 auto; display: flex; }
+    .gcol .art .frame img { object-fit: cover; }
     .art:hover img { transform: scale(1.03); }
     .art figcaption { padding-top: 12px; }
     .art h3 { font-size: 17px; font-weight: 500; line-height: 1.35; }
@@ -271,7 +276,7 @@
       {
         id: "paradise", type: "painting",
         title: "Paradise",
-        medium: "Watercolour on paper", size: "", year: "",
+        medium: "Watercolour on paper", size: "", year: "2024",
         images: ["Paradise.jpg"],
         text: `Two bird-of-paradise flowers, painted wet-in-wet so the oranges, pinks and greens bleed into each other the way they do on the real petals. I left the background completely bare so the shapes feel as if they’re growing right off the page. It’s the kind of loose, organic painting I enjoy most.`
       },
@@ -294,7 +299,7 @@
       {
         id: "vespa", type: "painting",
         title: "Vespa Soul",
-        medium: "Watercolour and ink on paper", size: "", year: "",
+        medium: "Watercolour and ink on paper", size: "", year: "2025",
         images: ["Vespa Soul.jpg"],
         text: `A classic scooter in soft mint-blue washes. I let the paint pool and bloom across the curved body panels, then used fine pen only where the details needed it: the mirror, the grille and the wheel hub. I wanted it to look as if it could ride right off the page.`
       },
@@ -357,14 +362,14 @@
       {
         id: "mandala", type: "painting",
         title: "Mandala",
-        medium: "White gel pen on black paper; ink over watercolour", size: "", year: "",
+        medium: "White gel pen on black paper; ink over watercolour", size: "", year: "2024",
         images: ["Mandala.jpg"],
         text: `Three mandalas. Two are drawn in white gel pen on black paper, where every petal has to be planned because there’s no rubbing anything out. The third sits on a loose red-to-yellow watercolour splash: the most controlled lines I’ve drawn, on the least controlled background.`
       },
       {
         id: "page-turner", type: "design",
         title: "Page Turner",
-        medium: "Gouache and white pencil on paper", size: "", year: "",
+        medium: "Gouache and white pencil on paper", size: "", year: "2025",
         images: ["Page Turner.jpg"],
         text: `A vintage-style motoring poster for MG. I painted a deep navy ground and drew everything over it in chalky white — the octagon logo, an old open-top roadster and hand-lettered type — so it feels like an advert you might find tucked inside an old book.`
       },
@@ -408,6 +413,7 @@
     const filters = document.getElementById('filters');
     document.getElementById('yr').textContent = new Date().getFullYear();
 
+    const cards = [];
     WORKS.forEach(function (w, i) {
       const fig = document.createElement('figure');
       fig.className = 'art'; fig.dataset.type = tagsOf(w).join(' '); fig.tabIndex = 0;
@@ -417,13 +423,57 @@
         '<h3></h3><p></p></figcaption>';
       fig.querySelector('img').alt = w.title;
       /* if a picture hasn't been uploaded yet, quietly hide that artwork */
-      fig.querySelector('img').addEventListener('error', function () { w.missing = true; fig.style.display = 'none'; });
+      fig.querySelector('img').addEventListener('error', function () { w.missing = true; fig.style.display = 'none'; scheduleLayout(); });
+      fig.querySelector('img').addEventListener('load', scheduleLayout);
       fig.querySelector('h3').textContent = w.title;
       fig.querySelector('p').textContent = [w.medium.split(/[:;]/)[0], w.year].filter(Boolean).join(' · ');
       fig.addEventListener('click', function () { openWork(i); });
       fig.addEventListener('keydown', function (e) { if (e.key === 'Enter') openWork(i); });
-      gallery.appendChild(fig);
+      cards.push(fig);
     });
+
+    /* Lay the cards out in 1–3 columns of (almost) equal height, keeping the original order inside each column */
+    function layout() {
+      const width = gallery.clientWidth;
+      const n = width >= 900 ? 3 : (width >= 560 ? 2 : 1);
+      const colW = (width - 28 * (n - 1)) / n;
+      const shown = cards.filter(function (c) { return !c.classList.contains('hide') && c.style.display !== 'none'; });
+      /* 1. measure each card at column width */
+      gallery.innerHTML = '';
+      const probe = document.createElement('div'); probe.className = 'gcol'; probe.style.flex = '0 0 ' + colW + 'px';
+      gallery.appendChild(probe);
+      const h = shown.map(function (card) { probe.appendChild(card); return card.offsetHeight + 36; });
+      /* 2. greedy fill, then improve by moving or swapping pieces between the tallest and shortest columns */
+      const group = shown.map(function () { return 0; }), sum = [];
+      for (let k = 0; k < n; k++) sum.push(0);
+      h.forEach(function (v, i) { const k = sum.indexOf(Math.min.apply(null, sum)); group[i] = k; sum[k] += v; });
+      for (let step = 0; step < 300 && n > 1; step++) {
+        const hi = sum.indexOf(Math.max.apply(null, sum)), lo = sum.indexOf(Math.min.apply(null, sum));
+        const gap = sum[hi] - sum[lo]; let best = null, bestGap = gap;
+        for (let i = 0; i < h.length; i++) {
+          if (group[i] !== hi) continue;
+          if (Math.abs(gap - 2 * h[i]) < bestGap) { bestGap = Math.abs(gap - 2 * h[i]); best = [i, -1]; }
+          for (let j = 0; j < h.length; j++) {
+            if (group[j] !== lo) continue;
+            const g = Math.abs(gap - 2 * (h[i] - h[j]));
+            if (g < bestGap) { bestGap = g; best = [i, j]; }
+          }
+        }
+        if (!best || bestGap >= gap - 1) break;
+        const i = best[0], j = best[1];
+        group[i] = lo; sum[hi] -= h[i]; sum[lo] += h[i];
+        if (j >= 0) { group[j] = hi; sum[lo] -= h[j]; sum[hi] += h[j]; }
+      }
+      /* 3. build the columns */
+      gallery.innerHTML = '';
+      const cols = [];
+      for (let k = 0; k < n; k++) { const col = document.createElement('div'); col.className = 'gcol'; gallery.appendChild(col); cols.push(col); }
+      shown.forEach(function (card, i) { cols[group[i]].appendChild(card); });
+    }
+    let layoutTimer;
+    function scheduleLayout() { clearTimeout(layoutTimer); layoutTimer = setTimeout(layout, 60); }
+    window.addEventListener('resize', scheduleLayout);
+    layout();
 
     Object.keys(TYPES).forEach(function (t) {
       const b = document.createElement('button');
@@ -431,7 +481,8 @@
       b.addEventListener('click', function () {
         filters.querySelectorAll('button').forEach(function (x) { x.classList.remove('on'); });
         b.classList.add('on');
-        gallery.querySelectorAll('.art').forEach(function (a) { a.classList.toggle('hide', t !== 'all' && a.dataset.type.split(' ').indexOf(t) < 0); });
+        cards.forEach(function (a) { a.classList.toggle('hide', t !== 'all' && a.dataset.type.split(' ').indexOf(t) < 0); });
+        layout();
       });
       filters.appendChild(b);
     });
